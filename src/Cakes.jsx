@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { API } from "./Config";
+export const API = import.meta.env.VITE_API_URL;
 
 export default function Cakes({ onOrder }) {
   const [cakes, setCakes] = useState([]);
