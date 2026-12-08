@@ -1,12 +1,27 @@
-import Cakes from "../cakes.jsx";
+import { useState } from "react";
+import Cakes from "./Cakes";
+import OrderForm from "./OrderForm";
 import "./App.css";
 
 function App() {
+  const [selectedCake, setSelectedCake] = useState(null);
+
   return (
-    <div className="container">
-      <h1>🎂 Cake Ordering System</h1>
-      <Cakes />
-    </div>
+    <>
+      <header className="header">
+        <h1>🎂 Sweet Delights Bakery</h1>
+        <p>Fresh cakes, delivered to your door</p>
+      </header>
+
+      <main className="container">
+        <h2 className="section-title">Our Cakes</h2>
+        <Cakes onOrder={setSelectedCake} />
+      </main>
+
+      <OrderForm cake={selectedCake} onClose={() => setSelectedCake(null)} />
+
+      <footer className="footer">© 2026 Sweet Delights Bakery</footer>
+    </>
   );
 }
 
